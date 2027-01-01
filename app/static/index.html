@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b18">
+<meta name="ct" content="{{SECRET}}" data-os="{{OS}}">
+<title>Cinema Taste</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="static/fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/cinema.css">
+</head>
+<body>
+<!-- data-t, data-p and data-h hold the words, the placeholder and the tooltip: English|Arabic -->
+<div class="cinema-app"><div class="cinema-frame">
+<header class="cinema-banner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">🎬</span><span data-t="Cinema Taste|الذائقة السينمائية"></span></div>
+    <nav class="main-nav" data-l="Sections|الأقسام">
+        <button class="nav-link active" data-view="home" data-t="🏠 Home|🏠 الرئيسية"></button>
+        <button class="nav-link" data-view="add" data-t="➕ Add|➕ إضافة عمل"></button>
+        <button class="nav-link" data-view="predict" data-t="🎯 Fit|🎯 مدى القابلية"></button>
+        <button class="nav-link" data-view="watchlist" data-t="🍿 To Watch|🍿 قائمة المشاهدة"></button>
+        <button class="nav-link" data-view="wanted"><span data-t="⭐ Watchlist|⭐ أرغب بمشاهدته"></span> <span class="nav-count" id="wanted-nav-count" hidden></span></button>
+        <button class="nav-link" data-view="newworks"><span data-t="🆕 New|🆕 الأعمال الجديدة"></span> <span class="nav-count" id="newworks-nav-count" hidden></span></button>
+        <button class="nav-link" data-view="library" data-t="📚 My Library|📚 مكتبتي"></button>
+        <button class="nav-link" data-view="archive" data-t="🗂️ Archive|🗂️ الأرشيف"></button>
+    </nav>
+    <div class="banner-tools">
+        <button class="ledger-btn lang-btn" id="switch-lang" type="button" data-t="ع|EN" data-h="العربية|English"></button>
+        <button class="ledger-btn" id="open-settings" type="button" data-view="settings" data-h="Settings|الإعدادات">⚙️</button>
+    </div>
+</header>
+<main class="cinema-content" id="main-content">
+
+<section class="view active" data-page="home">
+    <div class="home-board">
+        <aside class="home-rail">
+            <div class="rail-stat liked"><b id="stat-loved">—</b><small data-t="Liked|أعجبتني"></small></div>
+            <div class="rail-stat disliked"><b id="stat-disliked">—</b><small data-t="Disliked|لم تعجبني"></small></div>
+            <div class="rail-stat"><b id="stat-watch">—</b><small data-t="To watch|قائمة المشاهدة"></small></div>
+            <div class="rail-stat"><b id="stat-want">—</b><small data-t="Watchlist|أرغب بمشاهدته"></small></div>
+            <div class="rail-stat"><b id="stat-archive">—</b><small data-t="Archive|الأرشيف"></small></div>
+            <div class="rail-stat gold"><b id="stat-average">—</b><small data-t="My average|متوسط تقييمي"></small></div>
+            <div class="rail-stat gold"><b id="stat-featured">—</b><small data-t="Favourites|المميزة"></small><span id="stat-featured-breakdown" dir="ltr"></span></div>
+        </aside>
+        <div class="home-main">
+            <div class="teach-note" id="teach-note" hidden><div><b id="teach-note-title"></b><small id="teach-note-text"></small></div><i class="teach-road"><em id="teach-note-road"></em></i><button class="primary-btn" type="button" data-open-view="add" data-open-tab="known" id="teach-note-go"></button></div>
+            <section class="fingerprint">
+                <header class="fp-head">
+                    <div><h1 data-t="🎨 Taste fingerprint|🎨 بصمة الذائقة"></h1></div>
+                    <div class="fp-head-tools"><div class="data-health" id="data-health"><i></i><span></span></div><button class="fp-more" type="button" data-open-view="taste" data-t="Taste details →|تفاصيل الذائقة ←"></button></div>
+                </header>
+                <div class="fp-grid">
+                    <article class="fp-card"><h2 data-t="What draws you|ما يجذبك"></h2><div class="fp-bars" id="fp-liked"></div></article>
+                    <article class="fp-card repel"><h2 data-t="What puts you off|ما ينفّرك"></h2><div class="fp-bars" id="fp-disliked"></div></article>
+                    <article class="fp-card fp-accuracy"><h2 data-t="Fit|مدى القابلية"></h2><div class="fp-ring" id="fp-ring"></div><div class="fp-metrics" id="fp-metrics"></div></article>
+                    <article class="fp-card"><h2 data-t="Your ratings|توزيع تقييمك"></h2><div class="fp-histo" id="fp-histo"></div></article>
+                    <article class="fp-card"><h2 data-t="Your directors|مخرجوك"></h2><div class="fp-chips" id="fp-directors"></div></article>
+                    <article class="fp-card"><h2 data-t="Top of your taste|قمة ذائقتك"></h2><div class="fp-chips" id="fp-best"></div></article>
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+
+<section class="view" data-page="add">
+    <div class="page-heading compact-heading list-bar">
+        <h1 data-t="➕ Add|➕ إضافة عمل"></h1>
+        <div class="subtabs" role="tablist" data-subtabs="add">
+            <button class="subtab active" type="button" data-subtab="known" data-h="500 of the most watched titles. Say what you thought of them and the app learns your taste. No key needed|500 عمل من الأكثر مشاهدة. قل رأيك فيها فيتعلم التطبيق ذوقك، بلا أي مفتاح"><span class="plain" data-t="🎞️ Known titles|🎞️ أعمال معروفة"></span> <span id="known-tab-count"></span></button>
+            <button class="subtab" type="button" data-subtab="search" data-t="🔎 Search for a title|🔎 البحث عن عمل"></button>
+        </div>
+        <div class="watch-toolbar" data-for="known">
+            <input id="known-search" type="search" data-p="Search…|ابحث…">
+            <select id="known-filter"></select>
+            <select id="known-media"></select>
+        </div>
+        <span class="method-pill" id="omdb-status" data-for="search"></span>
+    </div>
+    <div class="subtab-panel" data-subtab-panel="known">
+        <div class="teach-bar"><span id="teach-line"></span><i class="teach-road"><em id="teach-road"></em></i></div>
+        <div class="watchlist-shell panel"><div class="watchlist-rows" id="known-rows"></div></div>
+    </div>
+    <div class="subtab-panel" data-subtab-panel="search" hidden>
+        <div class="add-work-layout">
+            <aside class="panel add-search-panel">
+                <div class="omdb-key-box" id="omdb-key-box" hidden>
+                    <b data-t="Link OMDb|اربط OMDb"></b>
+                    <p data-t="Searching for any title needs a free OMDb key, pasted once.|البحث عن أي عمل يحتاج مفتاح OMDb المجاني، يُلصق مرة واحدة."></p>
+                    <div><button type="button" data-open-view="settings" data-t="Link it in Settings|اربطه من الإعدادات"></button></div>
+                </div>
+                <form class="add-search-form" id="add-search-form">
+                    <label><span data-t="Film or series|اسم الفيلم أو المسلسل"></span><input id="add-search-title" type="search" autocomplete="off" data-p="Type its name|اكتب الاسم بالإنجليزية"></label>
+                    <label><span data-t="Year, optional|السنة، اختيارية"></span><input id="add-search-year" type="number" min="1880" max="2100" inputmode="numeric" data-p="e.g. 2026|مثال: 2026"></label>
+                    <fieldset class="destination-fieldset">
+                        <legend data-t="Where should it go?|أين تريد إضافته؟"></legend>
+                        <div class="destination-options" id="add-destinations"></div>
+                    </fieldset>
+                    <label id="add-rating-field"><span data-t="My rating|تقييمي الشخصي"></span><select id="add-rating" class="rating-select"></select></label>
+                    <button class="primary-btn add-search-btn" type="submit" data-t="🔎 Search|🔎 ابحث"></button>
+                </form>
+                <div class="add-results" id="add-search-results"></div>
+            </aside>
+            <section class="panel add-details-panel">
+                <div class="add-empty-state" id="add-empty-state"></div>
+                <form class="add-details-form" id="add-details-form" hidden>
+                    <div class="add-details-head"><div><span id="add-destination-badge"></span><h2 id="add-preview-heading"></h2></div><code id="add-imdb-id"></code></div>
+                    <div class="add-preview"><div id="add-poster"></div><dl class="add-facts" id="add-facts"></dl></div>
+                    <p class="add-plot" id="add-plot" dir="auto"></p>
+                    <div class="add-details-actions">
+                        <button class="predict-from-add-btn" id="predict-from-add-btn" type="button" data-t="🎯 See its fit|🎯 قياس مدى القابلية"></button>
+                        <button class="primary-btn add-confirm-btn" id="add-confirm-btn" type="submit"></button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+</section>
+
+<section class="view" data-page="predict">
+    <div class="page-heading compact-heading">
+        <div><h1 data-t="🎯 Fit|🎯 مدى القابلية"></h1><p data-t="From 0 to 100: how likely a title is to end up among the ones you liked. Worked out on this computer from your own library.|من 0 إلى 100: مدى أن يقع العمل عندك في «أعجبني». يُحسب على جهازك من مكتبتك وحدها."></p></div>
+        <form class="qs-search" id="discovery-search-form">
+            <input id="discovery-search-title" type="search" autocomplete="off" data-p="A title, e.g. Prisoners|اسم العمل، مثال: Prisoners" required>
+            <input id="discovery-search-year" type="number" min="1880" max="2100" inputmode="numeric" data-p="Year|السنة">
+            <button class="primary-btn" id="discovery-search-button" type="submit" data-t="Work it out|احسب"></button>
+        </form>
+    </div>
+    <div class="qs-results-strip" id="discovery-results" hidden></div>
+    <div class="qs-context" id="qs-context" hidden>
+        <div class="qs-master-score" id="qs-master-score"><b id="composite-score">—</b><small data-t="Fit|مدى القابلية"></small></div>
+        <div class="qs-context-title"><b id="analysis-title" dir="auto"></b><small id="analysis-meta"></small></div>
+        <div class="qs-context-pill"><span id="analysis-verdict"></span><i id="analysis-confidence"></i></div>
+        <div class="qs-context-actions" id="analysis-actions"></div>
+    </div>
+    <div class="qs-empty" id="discovery-empty">
+        <span>🎞️</span>
+        <h2 data-t="Find a title and choose it, then its five lenses appear|ابحث عن العمل واختره، ثم تظهر العدسات الخمس"></h2>
+        <p data-t="Nothing is shown before you choose a film or a series, since the lenses are worked out for that one title.|لا تُعرض نتائج العدسات قبل اختيار فيلم أو مسلسل؛ فهي تُحسب للعمل المحدد فقط."></p>
+        <div class="qs-empty-lenses"><span data-t="🚀 Anticipation|🚀 الترقّب"></span><span data-t="🔑 Words|🔑 الكلمات"></span><span data-t="🧩 Story|🧩 الحبكة"></span><span data-t="🎭 Genre|🎭 النوع"></span><span data-t="🎬 People|🎬 صنّاع العمل"></span></div>
+    </div>
+    <div class="qs-grid" id="discovery-analysis" hidden>
+        <article class="qs-box qs-master"><div class="qs-donut" id="donut-ahead"></div><div class="qs-box-body"><h3><span class="qs-ico">🚀</span><span data-t="Anticipation|عدسة الترقّب"></span></h3><p class="qs-detail" id="detail-ahead"></p><div class="qs-extra" id="extra-ahead"></div></div></article>
+        <article class="qs-box"><div class="qs-donut" id="donut-words"></div><div class="qs-box-body"><h3><span class="qs-ico">🔑</span><span data-t="Words of the story|كلمات القصة"></span></h3><p class="qs-detail" id="detail-words"></p><div class="qs-extra" id="extra-words"></div></div></article>
+        <article class="qs-box"><div class="qs-donut" id="donut-near"></div><div class="qs-box-body"><h3><span class="qs-ico">🧩</span><span data-t="Closest stories|أقرب القصص"></span></h3><p class="qs-detail" id="detail-near"></p><div class="qs-extra" id="extra-near"></div></div></article>
+        <article class="qs-box"><div class="qs-donut" id="donut-genres"></div><div class="qs-box-body"><h3><span class="qs-ico">🎭</span><span data-t="Genre|النوع"></span></h3><p class="qs-detail" id="detail-genres"></p><div class="qs-extra" id="extra-genres"></div></div></article>
+        <article class="qs-box qs-wide"><div class="qs-donut" id="donut-people"></div><div class="qs-box-body"><h3><span class="qs-ico">🎬</span><span data-t="The people behind it|صنّاع العمل"></span></h3><p class="qs-detail" id="detail-people"></p><div class="qs-extra" id="extra-people"></div></div></article>
+    </div>
+</section>
+
+<section class="view" data-page="watchlist">
+    <div class="page-heading compact-heading list-bar">
+        <h1 data-t="🍿 To Watch|🍿 قائمة المشاهدة" data-h="What you added, and what you have not watched with a fit of 60 or more. The best for you comes first.|ما أضفته، وما لم تشاهده ومدى قابليته 60 فأكثر. والأقرب إلى ذوقك أولًا."></h1>
+        <div class="subtabs" role="tablist" data-subtabs="watchlist">
+            <button class="subtab active" type="button" data-subtab="list"><span class="plain" data-t="🍿 The list|🍿 القائمة"></span> <span id="watch-tab-count"></span></button>
+            <button class="subtab" type="button" data-subtab="forward" data-h="What you marked «Looking forward». A mark moves nothing, and stays after you watch it|ما علّمته «أترقبه». العلامة لا تنقل العمل من مكانه، وتبقى بعد مشاهدته"><span class="plain" data-t="🔭 Looking forward|🔭 مدى الترقب"></span> <span id="forward-tab-count"></span></button>
+        </div>
+        <div class="watch-toolbar" data-for="list">
+            <input id="watch-search" type="search" data-p="Search…|ابحث عن فيلم…">
+            <select id="watch-filter"></select>
+            <select id="watch-sort"></select>
+            <button class="watch-batch-btn" id="open-batch-modal" type="button" data-t="Import a list|استيراد قائمة"></button>
+        </div>
+    </div>
+    <div class="subtab-panel" data-subtab-panel="list"><div class="watchlist-shell panel"><div class="watchlist-rows" id="watchlist-rows"></div></div></div>
+    <div class="subtab-panel" data-subtab-panel="forward" hidden><div class="watchlist-shell panel"><div class="watchlist-rows" id="forward-rows"></div></div></div>
+</section>
+
+<section class="view" data-page="wanted">
+    <div class="page-heading compact-heading"><div><h1 data-t="⭐ Watchlist|⭐ أرغب بمشاهدته"></h1><p data-t="What you marked «I want to watch it», by where each one stands today.|ما علّمته «أرغب بمشاهدته»، مرتبًا بجاهزيته للمشاهدة اليوم."></p></div></div>
+    <div class="watchlist-shell panel"><div class="watchlist-rows" id="wanted-rows"></div></div>
+</section>
+
+<section class="view" data-page="newworks">
+    <div class="page-heading compact-heading">
+        <div><h1 data-t="🆕 New|🆕 الأعمال الجديدة"></h1><p id="newworks-line"></p></div>
+        <div class="subtabs" role="tablist" id="newworks-tabs">
+            <button class="subtab active" type="button" data-newworks-tab="picked" data-h="A fit of 70 or more, or a story that calls you|مدى قابليته 70 فأكثر، أو قصته مما تترقبه"><span class="plain" data-t="🆕 Picked for you|🆕 المرشحة"></span> <span id="newworks-picked-count"></span></button>
+            <button class="subtab" type="button" data-newworks-tab="watching" data-h="The rest. A title moves up once its numbers rise|البقية. ويصعد العمل إلى المرشحة إن ارتفعت درجته"><span class="plain" data-t="👁️ Under watch|👁️ تحت الرصد"></span> <span id="newworks-watching-count"></span></button>
+            <button class="subtab" type="button" data-newworks-tab="soon" data-h="Not out yet, and worth waiting for by its cost, its buzz or an earlier season you liked|لم يصدر بعد، ويستحق الانتظار بتكلفته أو ضجته أو موسم سابق أعجبك"><span class="plain" data-t="🔜 Coming soon|🔜 قريبًا"></span> <span id="newworks-soon-count"></span></button>
+        </div>
+        <div class="watch-toolbar new-tools">
+            <input id="newworks-search" type="search" data-p="Search…|ابحث…">
+            <select id="newworks-media"></select>
+            <button class="watch-batch-btn" id="newworks-scan" type="button" data-t="Scan now|امسح الآن"></button>
+        </div>
+    </div>
+    <div class="watchlist-shell panel"><div class="watchlist-rows" id="newworks-rows"></div></div>
+</section>
+
+<section class="view" data-page="library">
+    <div class="page-heading compact-heading library-heading">
+        <div><h1 data-t="📚 My Library|📚 مكتبتي"></h1><p class="interest-study" id="library-study"></p></div>
+        <div class="library-toolbar">
+            <div class="library-jump" id="library-jump"></div>
+            <select id="library-sort"></select>
+            <input id="library-search" type="search" autocomplete="off" data-p="Title, year or director…|ابحث بالاسم أو السنة أو المخرج…">
+        </div>
+    </div>
+    <div class="library-shell panel" id="library-scroll"></div>
+</section>
+
+<section class="view" data-page="archive">
+    <div class="page-heading compact-heading list-bar">
+        <h1 data-t="🗂️ Archive|🗂️ الأرشيف" data-h="What you have not watched with a fit under 60. Each one returns to the watch list by itself once its fit rises.|ما لم تشاهده ومدى قابليته دون 60. ويعود كل عمل وحده إلى قائمة المشاهدة إن ارتفعت درجته."></h1>
+        <div class="subtabs" role="tablist" data-subtabs="archive">
+            <button class="subtab active" type="button" data-subtab="archive"><span class="plain" data-t="🗂️ Archive|🗂️ الأرشيف"></span> <span id="archive-tab-count"></span></button>
+            <button class="subtab" type="button" data-subtab="ignored"><span class="plain" data-t="⊘ Not for me|⊘ لا يهمني"></span> <span id="ignored-tab-count"></span></button>
+        </div>
+        <div class="watch-toolbar" data-for="archive">
+            <input id="archive-search" type="search" data-p="Title, director or genre…|ابحث بالاسم أو المخرج أو النوع…">
+            <select id="archive-media"></select>
+            <select id="archive-sort"></select>
+        </div>
+    </div>
+    <div class="subtab-panel" data-subtab-panel="archive"><div class="watchlist-shell panel"><div class="watchlist-rows" id="archive-rows"></div></div></div>
+    <div class="subtab-panel" data-subtab-panel="ignored" hidden><div class="watchlist-shell panel"><div class="watchlist-rows" id="ignored-rows"></div></div></div>
+</section>
+
+<section class="view" data-page="taste" id="view-taste">
+    <div class="page-heading">
+        <div><h1 data-t="🎨 Taste fingerprint|🎨 بصمة الذائقة"></h1><p data-t="One number for every title, worked out on this computer by fixed arithmetic from your own library. It changes with every title you add.|درجة واحدة لكل عمل، تُحسب على جهازك بحساب ثابت من مكتبتك، وتتغير مع كل عمل تضيفه."></p></div>
+        <div class="engine-heading-tools"><span class="method-pill engine-active-pill" id="taste-trust"></span></div>
+    </div>
+    <div class="taste-layout">
+        <article class="panel formula-card positive"><span data-t="What it measures|ما يقيسه"></span><h2 data-t="Fit: would you like it once you watch it?|مدى القابلية: هل سيعجبك إذا شاهدته؟"></h2><p data-t="From its genres, people, ratings and story beside the titles you liked and disliked.|من أنواعه وصنّاعه وتقييماته وقصته، مقابل ما أعجبك وما لم يعجبك."></p></article>
+        <article class="panel formula-card risk"><span data-t="For what is new|للأعمال الجديدة"></span><h2 data-t="Anticipation: would you choose to watch it?|الترقّب: هل ستختار مشاهدته؟"></h2><p data-t="From its story alone, beside what you chose to watch and what you marked «Not for me».|من قصته وحدها، مقابل ما اخترت مشاهدته وما علّمته «لا يهمني»."></p></article>
+        <article class="panel reference-panel"><div class="panel-title"><h2 data-t="Your records|سجلاتك"></h2><small data-t="What your taste is built from|ما يُبنى منه ذوقك"></small></div><div class="chips subtle" id="taste-records"></div></article>
+        <article class="panel director-panel"><div class="panel-title"><h2 data-t="Spread of the fit|توزيع مدى القابلية"></h2><small data-t="Every title known here, by tens|كل الأعمال هنا، بالعشرات"></small></div><div class="chips" id="taste-bands"></div></article>
+        <article class="panel genre-panel"><div class="panel-title"><h2 data-t="Strongest genres|الأنواع الأقوى"></h2><small data-t="Among what you liked|داخل قائمة الإعجاب"></small></div><div class="bars" id="taste-liked"></div></article>
+        <article class="panel genre-panel"><div class="panel-title"><h2 data-t="Warning signs|إشارات الحذر"></h2><small data-t="Among what you disliked|داخل قائمة عدم الإعجاب"></small></div><div class="bars risk-bars" id="taste-disliked"></div></article>
+        <article class="panel reference-panel"><div class="panel-title"><h2 data-t="Your 9s and 10s|عنقود 9 و10"></h2><small data-t="What your taste leans on most|أهم أعمالك المرجعية"></small></div><div class="chips" id="taste-best"></div></article>
+        <article class="panel director-panel"><div class="panel-title"><h2 data-t="Directors|إشارات المخرجين"></h2><small data-t="From your records|مستخرجة من سجلك"></small></div><div class="chips subtle" id="taste-directors"></div></article>
+        <article class="panel formula-card risk"><span data-t="Its limits|حدوده"></span><h2 data-t="A mood cannot be read from a title's facts|المزاج لا يُستنتج من بيانات العمل"></h2><p data-t="Some titles fall outside anyone's pattern. Take a number as advice, and the more you answer the better it gets.|قد توجد أعمال خارج نمطك العام. خذ الدرجة نصيحة، وكلما زادت أجوبتك زادت دقتها."></p></article>
+    </div>
+</section>
+
+<section class="view" data-page="settings" id="view-settings">
+    <div class="page-heading compact-heading"><div><h1 data-t="⚙️ Settings|⚙️ الإعدادات"></h1><p data-t="Your library and keys stay on this computer.|مكتبتك ومفتاحاك تبقى على هذا الجهاز."></p></div></div>
+    <div class="settings-layout">
+        <article class="panel key-card" data-provider="omdb"></article>
+        <article class="panel key-card" data-provider="tmdb"></article>
+        <article class="panel settings-card">
+            <div class="panel-title"><h2 data-t="Preferences|التفضيلات"></h2></div>
+            <label class="settings-row"><span data-t="Language|اللغة"></span><select id="set-lang"><option value="en">English</option><option value="ar">العربية</option></select></label>
+            <label class="settings-row"><span data-t="My country, for where to watch|بلدي، لمعرفة منصات المشاهدة"></span><select id="set-region"></select></label>
+        </article>
+        <article class="panel settings-card">
+            <div class="panel-title"><h2 data-t="Your data|بياناتك"></h2></div>
+            <div class="settings-row"><span data-t="Import a list from IMDb (CSV)|استيراد قائمة من IMDb (CSV)"></span><button class="watch-batch-btn" type="button" id="set-batch" data-t="Import|استيراد"></button></div>
+            <div class="settings-row"><span data-t="Save a copy of everything, without the keys|حفظ نسخة من كل شيء، بلا المفتاحين"></span><button class="watch-batch-btn" type="button" id="set-export" data-t="Export|تصدير"></button></div>
+            <div class="settings-row"><span data-t="Bring back a saved copy|استرجاع نسخة محفوظة"></span><button class="watch-batch-btn" type="button" id="set-import" data-t="Choose the file|اختر الملف"></button><input type="file" id="set-import-file" accept=".json" hidden></div>
+            <div class="settings-row"><span data-t="Delete the library and the keys|حذف المكتبة والمفتاحين"></span><button class="watch-batch-btn danger" type="button" id="set-wipe" data-t="Delete all|حذف الكل"></button></div>
+        </article>
+        <article class="panel settings-card">
+            <div class="settings-row"><span class="support-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.6 4v-4A2.4 2.4 0 0 1 4 13.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b data-t="Support|الدعم الفني"></b></span><a class="watch-batch-btn" id="set-support" target="_blank" rel="noopener" data-t="Write to us|راسلنا"></a></div>
+        </article>
+        <article class="panel settings-card about-card" id="about"></article>
+    </div>
+</section>
+</main>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="transfer-modal" id="ask-modal" hidden>
+    <section class="transfer-dialog watch-decision-dialog" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+        <span class="transfer-icon" id="ask-icon" aria-hidden="true">✓</span>
+        <h2 id="ask-title"></h2><p id="ask-text"></p>
+        <label class="watch-rating-field" id="ask-rating-field" hidden><span data-t="Your rating|تقييمك الشخصي"></span><select id="ask-rating" class="rating-select"></select></label>
+        <div class="transfer-actions"><button class="transfer-cancel" id="ask-cancel" type="button" data-t="Cancel|إلغاء"></button><button class="transfer-confirm" id="ask-confirm" type="button"></button></div>
+    </section>
+</div>
+<div class="transfer-modal" id="batch-modal" hidden>
+    <section class="transfer-dialog batch-dialog" role="dialog" aria-modal="true" aria-labelledby="batch-title">
+        <div class="batch-title-row"><div><span class="transfer-icon" aria-hidden="true">⇪</span><div><h2 id="batch-title" data-t="Import a list from IMDb|استيراد قائمة من IMDb"></h2><p data-t="On IMDb open «Your ratings» or any list, press Export, then choose the CSV file here.|في IMDb افتح «Your ratings» أو أي قائمة، واضغط Export، ثم اختر ملف CSV هنا."></p></div></div><button id="batch-close" type="button" data-l="Close|إغلاق">×</button></div>
+        <div class="batch-controls two"><label><span data-t="The file|الملف"></span><input id="batch-file" type="file" accept=".csv"></label><button class="transfer-confirm" id="batch-preview" type="button" data-t="Read it|اقرأ الملف"></button></div>
+        <p class="batch-note" data-t="Rated 7 to 10: Liked. 6: Okay. 5: Below par. 1 to 4: Disliked. Titles without your rating go to the watch list. What is already in your library stays as it is.|من 7 إلى 10: أعجبني. 6: مقبول. 5: دون المستوى. من 1 إلى 4: لم يعجبني. وما لم تقيّمه يدخل قائمة المشاهدة، وما هو في مكتبتك يبقى كما هو."></p>
+        <div class="batch-summary" id="batch-summary" hidden></div>
+        <div class="batch-results" id="batch-results" hidden></div>
+        <div class="batch-footer" id="batch-footer" hidden><span></span><button class="transfer-confirm" id="batch-commit" type="button"></button></div>
+    </section>
+</div>
+<script src="static/cinema.js"></script>
+</body>
+</html>

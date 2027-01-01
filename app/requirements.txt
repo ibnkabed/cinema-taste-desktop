@@ -1,0 +1,4 @@
+pywebview==6.2.1
+numpy
+keyring
+certifi; sys_platform == "darwin"

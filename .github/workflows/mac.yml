@@ -1,0 +1,61 @@
+name: Mac
+
+# Tests the engine and the service, builds Cinema Taste.app and its DMG, opens the app as a user would
+# (tools/window_check.py), and keeps the DMG and the pictures of its window.
+on:
+  workflow_dispatch:
+
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Python packages
+        run: |
+          # numpy for macOS 11 and later: the one pip picks by itself here needs macOS 14
+          python -m pip download --no-deps --only-binary :all: --platform macosx_11_0_arm64 --python-version 3.12 -d wheels numpy
+          python -m pip install wheels/numpy*.whl
+          python -m pip install -r app/requirements.txt -r app/requirements-dev.txt
+
+      - name: Run the tests
+        working-directory: tests
+        run: python -m unittest
+
+      - name: Build the app and the DMG
+        run: python mac/build.py
+
+      - name: Check the version inside the app
+        run: python ci/version_guard.py verify "mac/dist/Cinema Taste.app/Contents/Info.plist" Desktop
+
+      - name: Check the signature and the DMG
+        run: |
+          codesign --verify --deep --verbose=2 "mac/dist/Cinema Taste.app"
+          hdiutil verify mac/dist/Cinema-Taste-Desktop-Mac.dmg
+
+      - name: Open the window and use it
+        env:
+          CI: "true"
+        run: python tools/window_check.py "mac/dist/Cinema Taste.app/Contents/MacOS/Cinema Taste" screens
+
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-screens
+          path: screens
+          if-no-files-found: ignore
+
+      - name: Keep the DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cinema-Taste-Desktop-Mac
+          path: |
+            mac/dist/Cinema-Taste-Desktop-Mac.dmg
+            mac/dist/Cinema-Taste-Desktop-Mac.dmg.sha256
+          if-no-files-found: error
