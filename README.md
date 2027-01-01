@@ -2,11 +2,11 @@
 
 It learns your taste in films and series and tells you how well the next one fits you, for Windows and Mac.
 
-![Cinema Taste's home with an invented viewer's taste](docs/window.png)
+[![Cinema Taste in a minute and a half (watch on YouTube)](docs/demo.gif)](https://youtu.be/7IJdq7r5HYw)
 
 [![Download Cinema Taste for Windows](https://img.shields.io/badge/Download-Windows-1E5BD8?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ibnkabed/cinema-taste-desktop/releases/latest/download/Cinema-Taste-Desktop.exe) [![Download Cinema Taste for Mac](https://img.shields.io/badge/Download-Mac-111111?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ibnkabed/cinema-taste-desktop/releases/latest/download/Cinema-Taste-Desktop-Mac.dmg)
 
-[Website](https://cinema-taste-desktop.pages.dev) · Free and open source
+[Website](https://cinema-taste-desktop.pages.dev) · [Watch the video on YouTube](https://youtu.be/7IJdq7r5HYw) · Free and open source
 
 ## What it does
 
@@ -17,6 +17,8 @@ It learns your taste in films and series and tells you how well the next one fit
 - **New works for you.** New and upcoming films and series, the ones near your taste first.
 - **No AI and no guesswork.** The fit is fixed arithmetic that runs on your computer. The same answers always give the same numbers.
 - **English and Arabic.**
+
+![Cinema Taste's home with an invented viewer's taste](docs/window.png)
 
 ## OMDb and TMDb
 
