@@ -75,6 +75,10 @@ def started(data: Path) -> subprocess.Popen:
     return app
 
 
+if not MAC:          # the mouse out of the window: no tooltip in the pictures
+    import ctypes
+    ctypes.windll.user32.SetCursorPos(5, 5)
+
 # 1. Without a window: every part is inside, a taste is learned, the computer's own vault works, both services refuse a false key.
 alone = WORK / "alone"
 alone.mkdir()

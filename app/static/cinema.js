@@ -244,6 +244,7 @@ function bars(target, rows, valueOf, labelOf) {
         track.append(part);
         row.append(el('span', '', genre(item.name)), track, el('b', '', labelOf(item)));
         row.firstChild.title = genre(item.name);
+        row.lastChild.dir = 'ltr';
         return row;
     }) : [el('p', 'fp-empty', notYet())]));
 }
@@ -813,6 +814,7 @@ function words() {
     if (!chosen) addMessage('🎬', T('The title appears here', 'بيانات العمل ستظهر هنا'), T('Choose one of the results to look at it before you add it.', 'اختر نتيجة من البحث لمراجعتها قبل الاعتماد.'));
 }
 function bind() {
+    $$('.subtabs').forEach(bar => tab(bar, $('.subtab.active', bar).dataset.subtab));
     document.addEventListener('click', event => {
         const link = event.target.closest('a[target=_blank]');
         if (link) { event.preventDefault(); api('open', {url: link.href}).catch(() => {}); return; }

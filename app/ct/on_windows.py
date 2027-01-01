@@ -5,6 +5,7 @@ import ctypes
 import hashlib
 import logging
 import os
+from ctypes import wintypes
 
 from .paths import APP_ID, DATA, TITLE
 
@@ -72,11 +73,14 @@ def bring_forward(window) -> None:
 def picture(window, path: str) -> None:
     """The window as Windows draws it, its title bar included, for the build's check."""
     def draw(native):
-        from System.Drawing import Bitmap, Graphics, Point
+        from System.Drawing import Bitmap, Graphics, Point, Size
         from System.Drawing.Imaging import ImageFormat
-        image = Bitmap(native.Width, native.Height)
+        seen = wintypes.RECT()          # the window without the clear edge Windows keeps around it
+        ctypes.windll.dwmapi.DwmGetWindowAttribute(wintypes.HWND(native.Handle.ToInt64()), 9, ctypes.byref(seen), ctypes.sizeof(seen))
+        size = Size(seen.right - seen.left, seen.bottom - seen.top)
+        image = Bitmap(size.Width, size.Height)
         canvas = Graphics.FromImage(image)
-        canvas.CopyFromScreen(native.Location, Point(0, 0), native.Size)
+        canvas.CopyFromScreen(Point(seen.left, seen.top), Point(0, 0), size)
         canvas.Dispose()
         image.Save(path, ImageFormat.Png)
     _on_window(window, draw)
