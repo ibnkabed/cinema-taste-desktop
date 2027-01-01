@@ -78,6 +78,7 @@ class Forward(unittest.TestCase):
 
     def test_silent_when_nothing_was_said(self):
         self.assertFalse(Anticipation({}, {}).ready)
+        self.assertFalse(Anticipation({}, {}).chosen)
 
     def test_who_decides_first(self):
         self.assertTrue(shown("forward", 5, 5))

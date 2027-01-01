@@ -591,7 +591,7 @@ class Service:
         work = self.do_work(body)["work"]
         fit, ahead = self.fit, self.ahead
         return {"work": work, "ready": fit.ready, "trust": fit.trust, "why": fit.why(i), "lenses": fit.lenses(i),
-                "ahead": {"score": ahead.scores.get(i) if ahead else None, "ready": bool(ahead and ahead.ready), "own": bool(ahead and ahead.own),
+                "ahead": {"score": ahead.scores.get(i) if ahead else None, "ready": bool(ahead and ahead.ready), "own": bool(ahead and ahead.own), "chosen": bool(ahead and ahead.chosen),
                           "plot": bool(self.facts(i).get("Plot"))}}
 
     # -------------------------------------------------------------------------------------------------------- keys, new

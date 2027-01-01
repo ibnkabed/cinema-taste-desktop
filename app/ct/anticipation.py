@@ -41,7 +41,8 @@ class Anticipation:
         ordinary = sorted((i for i in told if i not in shelf and i not in marks), key=_steady)[:ORDINARY]
         self.scores: dict[str, int] = {}
         self.own = len(put_off) >= LEAST    # learned from the user's own "not for me", or only from ordinary titles
-        self.ready = len(drawn) >= LEAST and (self.own or len(ordinary) >= 100)
+        self.chosen = len(drawn) >= LEAST   # enough on the wanted side, whatever the other side holds
+        self.ready = self.chosen and (self.own or len(ordinary) >= 100)
         self.accuracy: float | None = None
         if not self.ready:
             return

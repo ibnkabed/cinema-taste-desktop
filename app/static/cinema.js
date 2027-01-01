@@ -502,7 +502,8 @@ function renderFit() {
     const none = T('Nothing known for it yet.', 'لا بيانات لهذه العدسة بعد.');
     donut('#donut-ahead', ahead.score);
     $('#detail-ahead').textContent = ahead.score != null ? T('Would you choose to watch it, from its story alone. 50 is the border. It never enters the fit.', 'هل ستختار مشاهدته، من قصته وحدها. والحد 50. ولا يدخل في مدى القابلية.')
-        : !ahead.plot ? T('It reads the story, which arrives once OMDb is linked.', 'تقرأ القصة، وتصل بعد ربط OMDb.') : T('It starts after ten stories you chose to watch or marked «Looking forward».', 'تبدأ بعد عشر قصص اخترت مشاهدتها أو علّمتها «أترقبه».');
+        : !ahead.plot ? T('It reads the story, which arrives once OMDb is linked.', 'تقرأ القصة، وتصل بعد ربط OMDb.')
+        : ahead.chosen ? T('It needs the other side too: mark ten titles «Not for me».', 'تحتاج الطرف الآخر أيضًا: علّم عشرة أعمال «لا يهمني».') : T('It starts after ten stories you chose to watch or marked «Looking forward».', 'تبدأ بعد عشر قصص اخترت مشاهدتها أو علّمتها «أترقبه».');
     $('#extra-ahead').replaceChildren(...(ahead.score != null && !ahead.own ? [chip(T('Mark some titles «Not for me» to sharpen it', 'علّم بعض الأعمال «لا يهمني» لتزداد دقتها'))] : []));
     const w = lenses.words, n = lenses.near, g = lenses.genres, p = lenses.people;
     donut('#donut-words', w?.percent);
