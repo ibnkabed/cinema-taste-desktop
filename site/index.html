@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinema Taste — know if you will like it before you press play</title>
+<meta name="description" content="A free app for Windows and Mac that learns your taste in films and series and scores the next one from 0 to 100, on your own computer. تطبيق مجاني على Windows وMac يتعلّم ذائقتك في الأفلام والمسلسلات، ويعطي العمل القادم درجة من 0 إلى 100 على جهازك.">
+<meta name="theme-color" content="#d3291c">
+<link rel="canonical" href="https://cinema-taste-desktop.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cinema-taste-desktop.pages.dev/">
+<meta property="og:title" content="Cinema Taste — know if you will like it before you press play">
+<meta property="og:description" content="Free, for Windows and Mac, in English and Arabic. No account and no AI.">
+<meta property="og:image" content="https://cinema-taste-desktop.pages.dev/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face { font-family: 'League Gothic'; font-display: block; src: url(fonts/league-gothic-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Lalezar'; font-display: block; src: url(fonts/lalezar-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Lalezar'; font-display: block; src: url(fonts/lalezar-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Vazirmatn'; font-weight: 400 900; font-display: block; src: url(fonts/vazirmatn-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Vazirmatn'; font-weight: 400 900; font-display: block; src: url(fonts/vazirmatn-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2190-2193, U+2212, U+2215; }
+:root { --red: #d3291c; --deep: #a51a10; --ink: #1a0f0d; --lit: #fff8e4; --bulb: #ffd45e; --soft: #5f4c48; --side: max(5vw, 20px); --big: 'League Gothic', Impact, sans-serif; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; font: 500 18px/1.65 Vazirmatn, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; overflow-x: clip; }
+html[lang=ar] { --big: Lalezar, sans-serif; }
+html[lang=ar] .en, html[lang=en] .ar { display: none !important; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; text-wrap: pretty; }
+h1, h2 { font-family: var(--big); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(58px, 7.2vw, 116px); line-height: .94; }
+h2 { font-size: clamp(46px, 5vw, 78px); line-height: 1; }
+html[lang=en] h1, html[lang=en] h2 { text-transform: uppercase; }
+html[lang=ar] h1 { font-size: clamp(46px, 5.6vw, 88px); line-height: 1.16; } html[lang=ar] h2 { font-size: clamp(38px, 4.2vw, 62px); line-height: 1.25; }
+h3 { font-size: 21px; font-weight: 800; line-height: 1.45; }
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--bulb); outline-offset: 3px; border-radius: 4px; }
+.in { max-width: 1280px; margin: 0 auto; }
+.band { padding: clamp(64px, 8vw, 120px) var(--side); }
+.lead { font-size: 20px; max-width: 33em; margin-top: 18px; color: var(--soft); }
+.tiny { font-size: 15.5px; }
+
+/* The top is the front of a picture house at night: red, lit bulbs, and a board whose letters someone changes. */
+.front { background: var(--red); color: #fff; padding: 20px 0 clamp(44px, 5vw, 72px); }
+.front .in { padding: 0 var(--side); max-width: calc(1280px + 10vw); } .front .lead { color: #fff; }
+nav { display: flex; align-items: center; gap: 10px; }
+nav img { width: 44px; height: 44px; border-radius: 10px; } nav b { flex: 1; font: 400 30px/1 var(--big); }
+html[lang=en] nav b { text-transform: uppercase; }
+nav a, nav button { font: 700 15.5px/1.4 Vazirmatn, sans-serif; color: #fff; background: none; border: 0; min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; white-space: nowrap; border-radius: 6px; }
+nav a:hover, nav button:hover { background: var(--deep); }
+.hero { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); gap: clamp(32px, 4.5vw, 76px); align-items: center; padding-top: clamp(34px, 4vw, 60px); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 8px 26px; border-radius: 6px; font-weight: 800; text-decoration: none; background: var(--ink); color: #fff; }
+.btn:hover { background: #3a211c; } .front .btn.line { background: #fff; color: var(--ink); } .front .btn.line:hover { background: var(--bulb); }
+
+.sign { background: var(--ink); border-radius: 12px; padding: 30px; position: relative; box-shadow: 0 26px 50px -22px #4d0904; }
+.sign > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.board { position: relative; background: var(--lit); color: var(--ink); padding: 4px 0 0; box-shadow: inset 0 0 50px #ffd98280; }
+.board li { display: flex; align-items: baseline; gap: 16px; padding: 0 20px; height: clamp(54px, 5.5vw, 76px); border-bottom: 2px solid #1a0f0d2e; direction: ltr; font: 400 clamp(36px, 3.7vw, 54px)/clamp(54px, 5.5vw, 76px) 'League Gothic', Impact, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+.board ul { list-style: none; padding: 0; } .board .t { flex: 1; white-space: nowrap; overflow: hidden; } .board .t i { font-style: normal; display: inline-block; white-space: pre; }
+.board .s { color: var(--red); font-size: 1.12em; font-variant-numeric: tabular-nums; } .board .no .t, .board .no .s { color: #1a0f0d8c; }
+.board p { padding: 10px 20px 12px; font-size: 15.5px; font-weight: 600; line-height: 1.5; min-height: 69px; display: flex; align-items: center; }
+@keyframes put { from { transform: translateY(-.35em) rotate(-5deg); opacity: 0; } }
+.board .t i, .board .s b { font-weight: 400; animation: put .22s both cubic-bezier(.2, .9, .3, 1); } .board .s b { display: inline-block; }
+
+.ask { margin-top: clamp(34px, 4vw, 54px); } .ask h2 { font-size: clamp(32px, 2.8vw, 42px); } html[lang=ar] .ask h2 { font-size: clamp(27px, 2.3vw, 34px); }
+.tickets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 16px; }
+.ticket { background: #fff; color: var(--ink); border: 0; margin: 0; padding: 16px 16px 14px; display: flex; flex-direction: column; -webkit-mask: radial-gradient(circle 9px at 0 calc(100% - 158px), #0000 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 9px at 100% calc(100% - 158px), #0000 97%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 9px at 0 calc(100% - 158px), #0000 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 9px at 100% calc(100% - 158px), #0000 97%, #000) 100% 0 / 51% 100% no-repeat; }
+.ticket h3 { font: 400 30px/1.1 var(--big); } html[lang=en] .ticket h3 { text-transform: uppercase; } html[lang=ar] .ticket h3 { font-size: 26px; }
+.ticket p { font-size: 14.5px; line-height: 1.45; color: var(--soft); margin: 6px 0 14px; flex: 1; } .ticket p bdi { display: inline; }
+.ticket div { border-top: 2px dashed #1a0f0d40; padding-top: 14px; display: grid; gap: 4px; height: 143px; }
+.ticket label { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 5px; font-weight: 700; font-size: 15.5px; cursor: pointer; }
+.ticket label:hover { background: #f6e7e5; } .ticket input { appearance: none; margin: 0; width: 0; height: 0; }
+.ticket label:has(:checked) { background: var(--ink); color: #fff; } .ticket label.l:has(:checked) { background: #17693c; } .ticket label.d:has(:checked) { background: var(--red); } .ticket label:has(:focus-visible) { outline: 3px solid #1b63d8; outline-offset: 2px; }
+
+/* The app itself is shown the way films are: a dark hall and one bright screen. */
+.hall { background: var(--ink); color: #fff; } .hall .lead { color: #dcc9c4; }
+.screen { margin-top: 44px; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px #ffffff26, 0 0 120px 10px #ffd45e26; } .screen img { width: 100%; }
+.five { display: flex; flex-wrap: wrap; gap: 4px 34px; list-style: none; padding: 0; margin-top: 26px; font: 400 32px/1.3 var(--big); color: var(--bulb); } html[lang=en] .five { text-transform: uppercase; } html[lang=ar] .five { font-size: 27px; }
+.pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 84px); align-items: center; } .pair + .pair { margin-top: clamp(64px, 8vw, 120px); } .pair.flip { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); } .pair.flip > :first-child { order: 2; }
+.pair .screen { margin: 0; box-shadow: 0 30px 60px -30px #1a0f0dcc; } .pair p + p { margin-top: 14px; }
+.keys { background: var(--bulb); } .keys .lead { color: var(--ink); } .keys ul { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); }
+.keys li { border-top: 3px solid var(--ink); padding-top: 18px; } .keys li b { font: 400 44px/1.1 'League Gothic', Impact, sans-serif; display: flex; align-items: center; gap: 12px; } .keys svg { width: 30px; height: 30px; }
+.own { columns: 2; column-gap: clamp(32px, 6vw, 90px); list-style: none; padding: 0; margin-top: 36px; } .own li { break-inside: avoid; padding-bottom: 24px; } .own b { display: block; font-size: 21px; font-weight: 800; } .own span { color: var(--soft); }
+.get { background: var(--red); color: #fff; } .get .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); margin-top: 34px; } .get ol { margin: 10px 0 20px; padding-inline-start: 22px; } .get li { padding: 3px 0; } .get .tiny { margin-top: 30px; } .get h3 { font-size: 24px; }
+footer { padding: 34px var(--side) 46px; color: var(--soft); font-size: 15.5px; } footer p + p { margin-top: 6px; }
+@media (max-width: 1060px) { .hero, .pair, .pair.flip { grid-template-columns: 1fr; } .pair.flip > :first-child { order: 0; } .tickets { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(-1 * var(--side)); padding: 2px var(--side) 12px; scroll-padding: var(--side); } .ticket { flex: 0 0 216px; scroll-snap-align: start; } }
+@media (max-width: 680px) { nav a.git { display: none; } nav a, nav button { padding: 0 7px; } nav b { font-size: 25px; } html[lang=ar] nav b { font-size: 20px; white-space: nowrap; } .cta .btn { flex: 1 1 100%; } .sign { padding: 22px; margin-inline: calc(8px - var(--side)); } .board li { padding: 0 14px; gap: 8px; font-size: clamp(27px, 8.3vw, 34px); } .board p { padding-inline: 14px; } .keys ul, .get .two { grid-template-columns: 1fr; } .own { columns: 1; } .screen.wide { overflow-x: auto; } .screen.wide img { width: 820px; max-width: none; } .hall .screen { margin-inline: calc(-1 * var(--side)); border-radius: 0; } }
+@media (prefers-reduced-motion: reduce) { .board .t i, .board .s b { animation: none; } }
+</style>
+<script>
+(function () {
+  var asked = new URLSearchParams(location.search).get("lang"), kept = null;
+  try { kept = localStorage.getItem("lang"); } catch (e) {}
+  var lang = asked === "ar" || asked === "en" ? asked : kept === "ar" ? "ar" : "en";          // English until the visitor presses «العربية»
+  window.say = function (to, keep) { document.documentElement.lang = to; document.documentElement.dir = to === "ar" ? "rtl" : "ltr"; if (keep) try { localStorage.setItem("lang", to); } catch (e) {} };
+  say(lang);
+})();
+</script>
+</head>
+<body>
+<header class="front"><div class="in">
+  <nav>
+    <img src="img/icon.png" alt="" width="44" height="44"><b><span class="en">Cinema Taste</span><span class="ar">الذائقة السينمائية</span></b>
+    <a class="git" href="https://github.com/ibnkabed/cinema-taste-desktop">GitHub</a>
+    <a class="en" href="https://ibnkabed-support.pages.dev/?app=cinema-taste-desktop&amp;lang=en" target="_blank" rel="noopener">Support</a>
+    <a class="ar" href="https://ibnkabed-support.pages.dev/?app=cinema-taste-desktop&amp;lang=ar" target="_blank" rel="noopener">الدعم الفني</a>
+    <button class="en" type="button" onclick="say('ar', 1)" lang="ar">العربية</button><button class="ar" type="button" onclick="say('en', 1)" lang="en">English</button>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1><span class="en">Know if you will like it before you press play</span><span class="ar">اعرف هل سيعجبك قبل أن تشاهده</span></h1>
+      <p class="lead en">Cinema Taste learns from the films and series you have already seen, then scores the next one from 0 to 100.</p>
+      <p class="lead ar">تتعلّم الذائقة السينمائية من الأفلام والمسلسلات التي شاهدتها، ثم تعطي العمل القادم درجة من 0 إلى 100.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/ibnkabed/cinema-taste-desktop/releases/latest/download/Cinema-Taste-Desktop.exe"><span class="en">Download for Windows</span><span class="ar">تنزيل لنظام Windows</span></a>
+        <a class="btn line" href="https://github.com/ibnkabed/cinema-taste-desktop/releases/latest/download/Cinema-Taste-Desktop-Mac.dmg"><span class="en">Download for Mac</span><span class="ar">تنزيل لنظام Mac</span></a>
+      </div>
+      <p class="tiny en">Free and open source. No account. Windows 10 or 11, or a Mac with Apple silicon.</p>
+      <p class="tiny ar">مجاني ومفتوح المصدر وبلا حساب. يعمل على Windows 10 أو 11، وعلى أجهزة Mac بمعالجات Apple.</p>
+    </div>
+    <div class="sign"><canvas aria-hidden="true"></canvas><div class="board" aria-live="polite"><ul id="rows"></ul>
+      <p id="full"><span class="en">Your fit, worked out by the app's own engine. The last line is the one to skip.</span><span class="ar">درجاتك كما يحسبها محرك التطبيق نفسه. والسطر الأخير هو ما يحسن تركه.</span></p>
+      <p id="none" hidden><span class="en">Mark one group as liked and the board fills up.</span><span class="ar">اختر «أعجبتني» لمجموعة واحدة فتمتلئ اللوحة.</span></p></div></div>
+  </div>
+  <form class="ask" id="ask">
+    <h2><span class="en">Try it: what did you think of these?</span><span class="ar">جرّب: ما رأيك في هذه الأعمال؟</span></h2>
+    <div class="tickets" id="tickets"></div>
+  </form>
+</div></header>
+
+<section class="band hall"><div class="in">
+  <h2><span class="en">Five hundred questions you already know the answer to</span><span class="ar">خمسمئة سؤال تعرف إجابتها</span></h2>
+  <p class="lead en">The app opens with 500 of the most watched films and series. Say what you thought of the ones you have seen, a few at a time. Each answer sharpens every score.</p>
+  <p class="lead ar">يبدأ التطبيق بـ500 عمل من أكثر الأفلام والمسلسلات مشاهدة. أجب عمّا شاهدته منها، وعلى مهلك. وكل جواب يجعل الدرجات أدق.</p>
+  <ul class="five en"><li>Liked</li><li>Okay</li><li>Below par</li><li>Disliked</li><li>Not watched</li></ul>
+  <ul class="five ar"><li>أعجبني</li><li>مقبول</li><li>دون المستوى</li><li>لم يعجبني</li><li>لم أشاهده</li></ul>
+  <div class="screen wide"><img class="en" src="img/add-en.webp" width="2040" height="1230" alt="The five hundred titles in the app, each with its fit and five answer buttons"><img class="ar" src="img/add-ar.webp" width="2040" height="1230" alt="الأعمال الخمسمئة في التطبيق، ولكل منها درجته وأزرار الأجوبة الخمسة"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="pair">
+    <div><h2><span class="en">A score that gives its reasons</span><span class="ar">درجة تشرح أسبابها</span></h2>
+      <p class="lead en">Search for any title and see how close its genre, its people and its story are to what you liked, with the names it was compared to.</p>
+      <p class="lead ar">ابحث عن أي عمل لترى قرب نوعه وصنّاعه وقصته مما أعجبك، مع أسماء الأعمال التي قورن بها.</p></div>
+    <div class="screen wide"><img class="en" src="img/predict-en.webp" loading="lazy" width="2040" height="980" alt="One title's fit with the reasons behind it"><img class="ar" src="img/predict-ar.webp" loading="lazy" width="2040" height="980" alt="درجة عمل واحد مع أسبابها"></div>
+  </div>
+  <div class="pair flip">
+    <div><h2><span class="en">What is new, closest to you first</span><span class="ar">الجديد، والأقرب إليك أولًا</span></h2>
+      <p class="lead en">New and coming films and series are collected for you every day. What nobody has rated yet gets a second number, anticipation, read from its story and genre alone.</p>
+      <p class="lead ar">يجمع لك كل يوم الأفلام والمسلسلات الجديدة والقادمة. وما لم يقيّمه أحد بعد له درجة ثانية هي الترقّب، تُحسب من قصته ونوعه وحدهما.</p></div>
+    <div class="screen wide"><img class="en" src="img/newworks-en.webp" loading="lazy" width="2040" height="850" alt="New titles in order of fit"><img class="ar" src="img/newworks-ar.webp" loading="lazy" width="2040" height="850" alt="الأعمال الجديدة مرتبة حسب مدى القابلية"></div>
+  </div>
+  <p class="tiny en" style="margin-top:34px;color:var(--soft)">The titles in the last two pictures are invented for the example.</p><p class="tiny ar" style="margin-top:34px;color:var(--soft)">الأعمال في الصورتين الأخيرتين مخترعة للمثال.</p>
+</div></section>
+
+<section class="band keys"><div class="in">
+  <h2><span class="en">Two free keys open the rest</span><span class="ar">مفتاحان مجانيان يفتحان الباقي</span></h2>
+  <p class="lead en">The 500 questions need none. To search and follow new titles, link these two in Settings: a button opens the right page, you paste the key, and a green check appears.</p>
+  <p class="lead ar">الأسئلة الخمسمئة لا تحتاج إلى مفتاح. وللبحث ومتابعة الجديد اربط هذين الموقعين من الإعدادات: زر يفتح الصفحة المطلوبة، ثم تلصق المفتاح فتظهر علامة خضراء.</p>
+  <ul>
+    <li><b>OMDb <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#17693c"/><path d="M8 15.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4"/></svg></b><span class="en">Ratings, story and cast.</span><span class="ar">التقييمات والقصة والممثلون.</span></li>
+    <li><b>TMDb <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#17693c"/><path d="M8 15.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4"/></svg></b><span class="en">Posters, dates, seasons and where to watch.</span><span class="ar">الملصقات والمواعيد والمواسم ومكان المشاهدة.</span></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2><span class="en">Your taste stays with you</span><span class="ar">ذائقتك تبقى عندك</span></h2>
+  <ul class="own">
+    <li><b><span class="en">Worked out on your computer</span><span class="ar">الحساب على جهازك</span></b><span class="en">There is no AI behind it. It is plain arithmetic, so the same answers always give the same score.</span><span class="ar">لا ذكاء اصطناعي وراءه، بل حساب ثابت. الأجوبة نفسها تعطي الدرجة نفسها دائمًا.</span></li>
+    <li><b><span class="en">No account, no ads, no tracking</span><span class="ar">بلا حساب ولا إعلانات ولا تتبّع</span></b><span class="en">The app talks to OMDb and TMDb alone, once you link them.</span><span class="ar">لا يتصل التطبيق إلا بـOMDb وTMDb، وبعد أن تربطهما.</span></li>
+    <li><b><span class="en">One file you can move</span><span class="ar">ملف واحد تنقله</span></b><span class="en">Export your library from Settings and bring it back on another computer.</span><span class="ar">صدّر مكتبتك من الإعدادات واستعدها على كمبيوتر آخر.</span></li>
+    <li><b><span class="en">Keys kept by the system</span><span class="ar">مفاتيحك في خزنة النظام</span></b><span class="en">They stay in Windows Credential Manager or the Mac's Keychain, never in that file.</span><span class="ar">تُحفظ في مدير بيانات الاعتماد على Windows أو سلسلة المفاتيح على Mac، ولا تدخل ذلك الملف.</span></li>
+  </ul>
+</div></section>
+
+<section class="band get" id="get"><div class="in">
+  <h2><span class="en">Take a seat</span><span class="ar">خذ مقعدك</span></h2>
+  <div class="two">
+    <div><h3>Windows</h3>
+      <ol class="en"><li>Open the file after it downloads. There is nothing to install.</li><li>If Windows shows a warning, choose More info, then Run anyway.</li></ol>
+      <ol class="ar"><li>افتح الملف بعد تنزيله، ولا يحتاج إلى تثبيت.</li><li>إن ظهر تحذير فاضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».</li></ol>
+      <a class="btn" href="https://github.com/ibnkabed/cinema-taste-desktop/releases/latest/download/Cinema-Taste-Desktop.exe"><span class="en">Download for Windows</span><span class="ar">تنزيل لنظام Windows</span></a></div>
+    <div><h3>Mac</h3>
+      <ol class="en"><li>Open it, drag Cinema Taste to Applications, then open it.</li><li>The first time, go to System Settings › Privacy &amp; Security and press Open Anyway.</li></ol>
+      <ol class="ar"><li>افتحه واسحب Cinema Taste إلى «التطبيقات»، ثم افتحه.</li><li>في المرة الأولى افتح إعدادات النظام ‹ الخصوصية والأمن، واضغط «فتح على أي حال».</li></ol>
+      <a class="btn" href="https://github.com/ibnkabed/cinema-taste-desktop/releases/latest/download/Cinema-Taste-Desktop-Mac.dmg"><span class="en">Download for Mac</span><span class="ar">تنزيل لنظام Mac</span></a></div>
+  </div>
+  <p class="tiny en">These messages appear because the app carries no paid signing certificate. Its source is open for anyone to read. The Mac needs macOS 12 or later.</p>
+  <p class="tiny ar">تظهر هذه الرسائل لأن التطبيق بلا شهادة توقيع مدفوعة. ومصدره مفتوح لمن أراد قراءته. ويحتاج Mac إلى macOS 12 أو أحدث.</p>
+</div></section>
+
+<footer><div class="in">
+  <p><a href="https://github.com/ibnkabed/cinema-taste-desktop"><span class="en">Source on GitHub</span><span class="ar">المصدر على GitHub</span></a> · <a class="en" href="https://ibnkabed-support.pages.dev/?app=cinema-taste-desktop&amp;lang=en" target="_blank" rel="noopener">Support</a><a class="ar" href="https://ibnkabed-support.pages.dev/?app=cinema-taste-desktop&amp;lang=ar" target="_blank" rel="noopener">الدعم الفني</a> · <a href="https://ibnkabed.github.io"><span class="en">More apps</span><span class="ar">تطبيقات أخرى</span></a></p>
+  <p><span class="en">Facts about the 500 titles come from the <a href="https://www.omdbapi.com/">OMDb API</a> under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</span><span class="ar">بيانات الأعمال الخمسمئة من <a href="https://www.omdbapi.com/">OMDb API</a> برخصة <a href="https://creativecommons.org/licenses/by-nc/4.0/"><bdi>CC BY-NC 4.0</bdi></a>. ويستخدم التطبيق واجهة TMDB، وهو غير معتمد منها ولا مصدَّق.</span></p>
+  <p><span class="en">Free software under the <a href="https://github.com/ibnkabed/cinema-taste-desktop/blob/main/LICENSE">MIT license</a>.</span><span class="ar">برنامج حر <a href="https://github.com/ibnkabed/cinema-taste-desktop/blob/main/LICENSE">برخصة <bdi>MIT</bdi></a>.</span> <bdi dir="ltr">Copyright (c) 2026 IbnKabed</bdi></p>
+</div></footer>
+<script src="board.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var groups = [["Crime", "الجريمة", "The Godfather, Seven, GoodFellas, True Detective, The Departed"], ["Sitcoms", "كوميديا المواقف", "Friends, The Office, The Big Bang Theory, How I Met Your Mother, Modern Family"], ["Science fiction", "الخيال العلمي", "Interstellar, The Matrix, Avatar, Star Wars, Terminator 2"], ["Fantasy", "الفانتازيا", "The Lord of the Rings, Game of Thrones, Pirates of the Caribbean, Harry Potter, The Hobbit"], ["Animation", "الرسوم المتحركة", "The Lion King, Finding Nemo, Toy Story, Up, Ratatouille"]];
+  var ways = [["l", "Liked", "أعجبتني"], ["d", "Disliked", "لم تعجبني"], ["s", "Not watched", "لم أشاهدها"]], start = "ldsss";
+  $("tickets").innerHTML = groups.map(function (g, n) {
+    return '<fieldset class="ticket"><h3 id="g' + n + '"><span class="en">' + g[0] + '</span><span class="ar">' + g[1] + '</span></h3><p><bdi dir="ltr">' + g[2] + '</bdi></p><div role="radiogroup" aria-labelledby="g' + n + '">' + ways.map(function (w) {
+      return '<label class="' + w[0] + '"><input type="radio" name="q' + n + '" value="' + w[0] + '"' + (start[n] === w[0] ? " checked" : "") + '><span class="en">' + w[1] + '</span><span class="ar">' + w[2] + "</span></label>"; }).join("") + "</div></fieldset>"; }).join("");
+  var shown = [];
+  function change() {
+    var form = $("ask"), key = groups.map(function (g, n) { return form.elements["q" + n].value; }).join(""), row = BOARD.of[key];
+    $("none").hidden = !!row; $("full").hidden = !row;
+    for (var n = 0; n < 5; n++) {
+      var title = row ? BOARD.names[row[n * 2]] : "", score = row ? row[n * 2 + 1] : "", now = title + score;
+      if (shown[n] === now) continue;
+      shown[n] = now;
+      var li = $("rows").children[n] || $("rows").appendChild(document.createElement("li"));
+      li.className = n === 4 ? "no" : ""; li.textContent = "";
+      var t = document.createElement("span"), s = document.createElement("span"), b = document.createElement("b");
+      t.className = "t"; t.setAttribute("aria-label", title); s.className = "s";
+      title.split("").forEach(function (c, k) { var i = document.createElement("i"); i.textContent = c; i.setAttribute("aria-hidden", "true"); i.style.animationDelay = n * 70 + k * 16 + "ms"; t.append(i); });
+      b.textContent = score; b.style.animationDelay = n * 70 + title.length * 16 + "ms"; s.append(b); li.append(t, s);
+    }
+  }
+  $("ask").addEventListener("change", change); change();
+  /* The bulbs around the board: evenly spaced, whatever its size. */
+  var canvas = document.querySelector(".sign canvas"), pen = canvas.getContext("2d");
+  function bulbs() {
+    var w = canvas.clientWidth, h = canvas.clientHeight, r = Math.min(devicePixelRatio || 1, 2), edge = innerWidth > 680 ? 15 : 11, size = edge * .36;
+    canvas.width = w * r; canvas.height = h * r; pen.scale(r, r); pen.fillStyle = "#ffe9a8"; pen.shadowColor = "#ffc233"; pen.shadowBlur = 11 * r;
+    function dot(x, y) { pen.beginPath(); pen.arc(x, y, size, 0, 7); pen.fill(); }
+    var across = Math.round((w - edge * 2) / 27), down = Math.round((h - edge * 2) / 27), i;
+    for (i = 0; i <= across; i++) { var x = edge + (w - edge * 2) * i / across; dot(x, edge); dot(x, h - edge); }
+    for (i = 1; i < down; i++) { var y = edge + (h - edge * 2) * i / down; dot(edge, y); dot(w - edge, y); }
+  }
+  new ResizeObserver(bulbs).observe(canvas.parentNode);
+})();
+</script>
+</body>
+</html>
