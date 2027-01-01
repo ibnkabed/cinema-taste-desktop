@@ -693,3 +693,17 @@ button.rail-stat:hover{border-color:var(--line-3);transform:translateX(-2px)}
 .settings-layout .panel{min-height:max-content;overflow:visible}
 .fp-metric{gap:8px}
 .new-card .alert-ratings{flex-wrap:nowrap;gap:5px;white-space:nowrap}
+
+/* The same on Windows and on a Mac, whose own lists and number arrows look otherwise. */
+select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#b9c3da 50%),linear-gradient(-45deg,transparent 50%,#b9c3da 50%)!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important;background-position:right 15px center,right 10px center!important;padding-inline-end:28px!important}
+[dir=rtl] select{background-position:left 10px center,left 15px center!important}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=search]{-webkit-appearance:none;appearance:none}
+@media(max-width:1240px){
+    .qs-search{flex-wrap:nowrap}.qs-search input[type=search]{min-width:0;width:190px}.qs-search input[type=number]{min-width:0;width:74px}
+    #newworks-tabs{flex-wrap:nowrap}#newworks-tabs .subtab{padding:5px 9px;font-size:11.5px;white-space:nowrap}
+    .new-tools{grid-template-columns:110px 140px auto!important}
+    .key-row{flex-wrap:nowrap}.key-row input{min-width:0}.key-row .primary-btn{padding-inline:12px;white-space:nowrap}.key-row .watch-batch-btn{padding:0 13px}
+    .fp-ring small{font-size:9px}
+}
