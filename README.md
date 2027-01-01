@@ -2,6 +2,8 @@
 
 It learns your taste in films and series and tells you how well the next one fits you, for Windows and Mac.
 
+![Cinema Taste's home with an invented viewer's taste](docs/window.png)
+
 Free and open source. The first release is being prepared.
 
 ## What it does
