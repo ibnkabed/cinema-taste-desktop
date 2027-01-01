@@ -4,7 +4,9 @@ It learns your taste in films and series and tells you how well the next one fit
 
 ![Cinema Taste's home with an invented viewer's taste](docs/window.png)
 
-Free and open source. The first release is being prepared.
+[![Download Cinema Taste for Windows](https://img.shields.io/badge/Download-Windows-1E5BD8?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ibnkabed/cinema-taste-desktop/releases/latest/download/Cinema-Taste-Desktop.exe) [![Download Cinema Taste for Mac](https://img.shields.io/badge/Download-Mac-111111?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ibnkabed/cinema-taste-desktop/releases/latest/download/Cinema-Taste-Desktop-Mac.dmg)
+
+[Website](https://cinema-taste-desktop.pages.dev) · Free and open source
 
 ## What it does
 
